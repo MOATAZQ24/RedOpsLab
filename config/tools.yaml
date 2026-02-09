@@ -1,0 +1,35 @@
+# ==============================================================================
+# RedOpsLab Tool and Workflow Configuration
+# Developed and Maintained by MOATAZQ24
+# ==============================================================================
+
+# Internal Tool Binary Paths
+paths:
+  nmap: "/usr/bin/nmap"
+  nuclei: "/usr/local/bin/nuclei"
+  subfinder: "/usr/local/bin/subfinder"
+  amass: "/usr/local/bin/amass"
+
+# Standardized Assessment Profiles
+scan_profiles:
+  quick: "-sV -T4 -F"                    # Fast service discovery
+  full: "-sS -sV -p- -A -T4"             # Comprehensive audit
+  stealth: "-sS -T2 --spoof-mac apple"   # Evasive scanning
+
+# Reporting and Output Settings
+reporting:
+  format: "markdown"                     # Options: markdown, json, pdf
+  output_dir: "./reports"
+  include_screenshots: true
+
+# External Service Integrations
+api_keys:
+  # Replace placeholders with your actual MOATAZQ24 account keys
+  shodan: "MOATAZQ24_SHODAN_KEY"
+  virustotal: "MOATAZQ24_VT_KEY"
+  censys: "MOATAZQ24_CENSYS_KEY"
+
+# Notification Hooks
+notifications:
+  slack_enabled: true
+  webhook_url: "https://hooks.slack.com/services/MOATAZQ24/REDOPS/NOTIFY"

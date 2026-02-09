@@ -1,0 +1,50 @@
+# ==============================================================================
+# RedOpsLab Offensive Security Environment
+# Orchestrated by MOATAZQ24
+# ==============================================================================
+# This Docker Compose file deploys the RedOpsLab environment, consisting of:
+# - RedOps API: The orchestration layer for triggering scans and tasks.
+# - Kali Worker: A pre-configured Kali Linux container for tool execution.
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  # Orchestration API
+  redops-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    container_name: redops_api_moatazq24
+    ports:
+      - "8000:8000"        # Management and Execution API
+    volumes:
+      - ../scripts:/app/scripts
+      - ../reports:/app/reports
+      - ../config:/app/config:ro
+    environment:
+      - DEVELOPER=MOATAZQ24
+    networks:
+      - redops-net
+    restart: always
+
+  # Tool Execution Worker (Kali Linux)
+  redops-worker:
+    image: kalilinux/kali-rolling
+    container_name: redops_kali_worker
+    tty: true              # Keep container interactive
+    stdin_open: true
+    volumes:
+      - ../scripts:/app/scripts:ro
+      - ../reports:/app/reports
+    # Pre-install essential tools on startup for the skeleton
+    # In production, use a custom Dockerfile for the worker
+    command: >
+      bash -c "apt-get update && apt-get install -y nmap curl python3-pip dnsutils && sleep infinity"
+    networks:
+      - redops-net
+    restart: always
+
+networks:
+  redops-net:
+    driver: bridge
